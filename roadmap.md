@@ -11,3 +11,6 @@
 - [ ] TON payment verification for servers + admin alert
 - [ ] Monetag ads SDK (zone 11951290)
 - [ ] Deploy frontend to Vercel with Supabase env; backend/bot on Lovable; set webhook + menu button
+- [ ] Lower mining (1 TON ≈ 30,000 DOGS) so servers/referrals/tasks matter
+- [ ] Generated image per server
+- [ ] Replace games with full open-source games, ad between rounds, maximize ad revenue
