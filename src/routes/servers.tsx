@@ -3,8 +3,7 @@ import { Copy, Cpu, Loader2, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Glass, PageHeading, SectionTitle, Sheet } from "@/components/orange/bits";
-import { DemoNotice } from "@/components/orange/DemoNotice";
+import { Glass, PageHeading, Sheet } from "@/components/orange/bits";
 import { fmt, useMe, useOrangeQuery, useRun } from "@/hooks/use-orange";
 import { call, errorMessage } from "@/lib/orange/api";
 import { ORANGE } from "@/lib/orange/config";
@@ -68,52 +67,50 @@ function ServersPage() {
 
   return (
     <div>
-      {mode === "demo" && <DemoNotice />}
-      <PageHeading kicker="ORANGE" title="SERVERS" sub={`Add servers to mine faster. Paid in ${ORANGE.payCurrency}, active for 30 days.`} />
+      <PageHeading title="SERVERS" />
 
-      <Glass className="grid grid-cols-2 gap-2 p-3">
-        <div className="rounded-2xl bg-muted px-3 py-3 text-center">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Active servers</p>
-          <p className="font-display mt-1 text-[28px] leading-none">{owned.length}</p>
-        </div>
-        <div className="rounded-2xl bg-muted px-3 py-3 text-center">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Extra speed</p>
-          <p className="font-display mt-1 text-[28px] leading-none">+{fmt(boost)}/h</p>
-        </div>
-      </Glass>
+      <div className="mb-4 flex justify-center">
+        <span className="glass-sage rounded-full border border-border px-4 py-2 text-[14px] font-medium">
+          {owned.length} active · <b>+{fmt(boost)} DOGS/h</b>
+        </span>
+      </div>
 
-      <SectionTitle>CHOOSE A SERVER</SectionTitle>
-      <div className="grid gap-3">
+      <div className="grid grid-cols-2 gap-3">
         {servers.map((s, i) => {
           const count = owned.filter((o) => o.id === s.id).length;
           return (
-            <Glass key={s.id} className="animate-rise flex items-center gap-3 p-3" >
+            <button
+              key={s.id}
+              onClick={() => buy(s)}
+              disabled={!!busy}
+              className="animate-rise relative h-[230px] overflow-hidden rounded-[22px] text-left shadow-card transition-transform active:scale-[0.98]"
+              style={{ animationDelay: `${i * 0.06}s` }}
+            >
               {ART[s.id] ? (
-                <img src={ART[s.id]} alt={s.name} width={400} height={400} loading="lazy" className="h-16 w-16 shrink-0 rounded-2xl border border-border object-cover" style={{ animationDelay: `${i * 0.05}s` }} />
+                <img src={ART[s.id]} alt={s.name} width={400} height={400} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
-                <div className={cn("flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border", TILE[s.color] ?? "glass-sage")}>
-                  <Cpu className="h-7 w-7 text-foreground" />
+                <div className={cn("absolute inset-0 flex items-center justify-center", TILE[s.color] ?? "glass-sage")}>
+                  <Cpu className="h-10 w-10" />
                 </div>
               )}
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 text-[16px] font-semibold">
-                  {s.name}
-                  {count > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] text-primary-foreground">×{count}</span>}
-                </p>
-                <p className="text-[13px] text-muted-foreground">
-                  +{fmt(s.rate_per_hour)} DOGS/h · {s.duration_days} days
-                </p>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+              {count > 0 && (
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-primary px-2.5 py-1 text-[12px] font-semibold text-primary-foreground">
+                  ×{count}
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-3">
+                <p className="font-display text-[20px] leading-none text-foreground">{s.name}</p>
+                <p className="mt-1 text-[13px] font-semibold text-foreground">+{fmt(s.rate_per_hour)} DOGS/h</p>
+                <span className="mt-2 inline-flex h-8 items-center rounded-full bg-primary px-3 text-[13px] font-semibold text-primary-foreground">
+                  {busy === `buy-${s.id}` ? <Loader2 className="h-4 w-4 animate-spin" /> : `${s.price_ton} ${ORANGE.payCurrency}`}
+                </span>
               </div>
-              <Button size="sm" onClick={() => buy(s)} disabled={!!busy}>
-                {busy === `buy-${s.id}` ? <Loader2 className="animate-spin" /> : `${s.price_ton} ${ORANGE.payCurrency}`}
-              </Button>
-            </Glass>
+            </button>
           );
         })}
       </div>
-      <p className="mt-4 px-2 text-center text-[13px] text-foreground text-soft-shadow">
-        Servers add speed to every mining session while they're active.
-      </p>
+      <p className="mt-4 text-center text-[12px] text-foreground text-soft-shadow">Every server runs for 30 days.</p>
 
       <PaySheet intent={intent} onClose={() => setIntent(null)} />
     </div>

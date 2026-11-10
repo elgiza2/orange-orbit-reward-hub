@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Glass, PageHeading } from "@/components/orange/bits";
-import { DemoNotice } from "@/components/orange/DemoNotice";
 import { LuckyWheel } from "@/components/orange/LuckyWheel";
 import { fmt, useMe, useRun } from "@/hooks/use-orange";
 import { watchAd } from "@/lib/orange/ads";
@@ -92,7 +91,6 @@ function GamesPage() {
 
   return (
     <div>
-      {mode === "demo" && <DemoNotice />}
       <PageHeading kicker="PLAY & EARN" title="GAMES" sub="Every round starts with a short video. Double any win with one more." />
 
       <div className="grid grid-cols-2 gap-3">
