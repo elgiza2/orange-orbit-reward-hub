@@ -1,0 +1,2 @@
+create or replace function public.orange_base_rate() returns numeric language sql immutable set search_path to 'public' as $$ select 40.0::numeric $$;
+update public.orange_servers set rate_per_hour = case id when 'seed' then 50 when 'sprout' then 100 when 'grove' then 320 when 'orchard' then 560 when 'valley' then 1200 when 'sunpeak' then 3200 else rate_per_hour end;
