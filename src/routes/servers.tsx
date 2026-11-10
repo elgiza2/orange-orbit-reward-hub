@@ -36,12 +36,12 @@ type ServerRow = { id: string; name: string; tier: number; price_ton: number; ra
 type Intent = { paymentId: string; address: string; amountNano: string; memo: string; server: string };
 
 const DEMO_SERVERS: ServerRow[] = [
-  { id: "seed", name: "Seed Node", tier: 1, price_ton: 0.5, rate_per_hour: 12, duration_days: 30, color: "sage" },
-  { id: "sprout", name: "Sprout Rig", tier: 2, price_ton: 1, rate_per_hour: 25, duration_days: 30, color: "mint" },
-  { id: "grove", name: "Grove Cluster", tier: 3, price_ton: 3, rate_per_hour: 80, duration_days: 30, color: "sky" },
-  { id: "orchard", name: "Orchard Farm", tier: 4, price_ton: 5, rate_per_hour: 140, duration_days: 30, color: "sun" },
-  { id: "valley", name: "Valley Forge", tier: 5, price_ton: 10, rate_per_hour: 300, duration_days: 30, color: "peach" },
-  { id: "sunpeak", name: "Sunpeak Core", tier: 6, price_ton: 25, rate_per_hour: 800, duration_days: 30, color: "gold" },
+  { id: "seed", name: "Seed Node", tier: 1, price_ton: 0.5, rate_per_hour: 50, duration_days: 30, color: "sage" },
+  { id: "sprout", name: "Sprout Rig", tier: 2, price_ton: 1, rate_per_hour: 100, duration_days: 30, color: "mint" },
+  { id: "grove", name: "Grove Cluster", tier: 3, price_ton: 3, rate_per_hour: 320, duration_days: 30, color: "sky" },
+  { id: "orchard", name: "Orchard Farm", tier: 4, price_ton: 5, rate_per_hour: 560, duration_days: 30, color: "sun" },
+  { id: "valley", name: "Valley Forge", tier: 5, price_ton: 10, rate_per_hour: 1200, duration_days: 30, color: "peach" },
+  { id: "sunpeak", name: "Sunpeak Core", tier: 6, price_ton: 25, rate_per_hour: 3200, duration_days: 30, color: "gold" },
 ];
 
 const TILE: Record<string, string> = {
