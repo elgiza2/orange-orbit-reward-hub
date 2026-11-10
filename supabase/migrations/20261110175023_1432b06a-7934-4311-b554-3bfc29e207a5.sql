@@ -1,0 +1,1 @@
+create or replace function public.orange_base_rate() returns numeric language sql immutable set search_path to 'public' as $$ select 10.0::numeric $$;

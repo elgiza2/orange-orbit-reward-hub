@@ -3,7 +3,7 @@ import { type Db } from "./db.server";
 import { tg, type InlineButton } from "./telegram.server";
 import { FALLBACK_NEWS, giftText, pushFor } from "./texts.server";
 import { settlePayments } from "./ton.server";
-import { scheduledPost } from "./posts.server";
+import { inPostPlan, scheduledPost } from "./posts.server";
 
 /** Daily slots (UTC): each sends one push to every user and one community post. */
 const SLOTS = [
@@ -190,6 +190,7 @@ export async function runDueJobs(sb: Db, budgetMs: number): Promise<{ done: bool
   const due = SLOTS.map((s, i) => ({ s, i })).filter(({ s }) => now.getUTCHours() >= s.hour);
 
   for (const { s, i } of due) {
+    if (inPostPlan(now) && i !== 0) continue;
     if (await claimKey(sb, `news:${day}:${s.id}`, "news")) await postNews(sb, s, dayIndex, i);
   }
 
