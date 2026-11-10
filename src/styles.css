@@ -87,7 +87,7 @@
 
   --background: var(--sky);
   --foreground: oklch(1 0 0);
-  --card: oklch(0.8 0.035 150 / 0.38);
+  --card: oklch(0.64 0.05 165 / 0.4);
   --card-foreground: oklch(1 0 0);
   --popover: oklch(0.97 0.012 140);
   --popover-foreground: var(--ink);
@@ -96,7 +96,7 @@
   --secondary: var(--sage);
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(1 0 0 / 0.14);
-  --muted-foreground: oklch(1 0 0 / 0.78);
+  --muted-foreground: oklch(1 0 0 / 0.86);
   --accent: var(--mint);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.64 0.2 25);
