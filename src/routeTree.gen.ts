@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GamesRouteImport } from './routes/games'
 import { Route as ServersRouteImport } from './routes/servers'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
+import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as ApiPublicOrangeAppRouteImport } from './routes/api/public/orange/app'
 import { Route as ApiPublicOrangeBotRouteImport } from './routes/api/public/orange/bot'
 import { Route as ApiPublicOrangeRelayRouteImport } from './routes/api/public/orange/relay'
@@ -22,9 +25,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServersRoute = ServersRouteImport.update({
   id: '/servers',
   path: '/servers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TonconnectManifestDotjsonRoute =
@@ -33,6 +46,11 @@ const TonconnectManifestDotjsonRoute =
     path: '/tonconnect-manifest.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOrangeAppRoute = ApiPublicOrangeAppRouteImport.update({
   id: '/api/public/orange/app',
   path: '/api/public/orange/app',
@@ -56,8 +74,11 @@ const ApiPublicOrangeTickRoute = ApiPublicOrangeTickRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/games': typeof GamesRoute
   '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
   '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
@@ -65,8 +86,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/games': typeof GamesRoute
   '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
   '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
@@ -75,8 +99,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/games': typeof GamesRoute
   '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
   '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
@@ -86,8 +113,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/games'
     | '/servers'
+    | '/tasks'
     | '/tonconnect-manifest.json'
+    | '/wallet'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
     | '/api/public/orange/relay'
@@ -95,8 +125,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/games'
     | '/servers'
+    | '/tasks'
     | '/tonconnect-manifest.json'
+    | '/wallet'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
     | '/api/public/orange/relay'
@@ -104,8 +137,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/games'
     | '/servers'
+    | '/tasks'
     | '/tonconnect-manifest.json'
+    | '/wallet'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
     | '/api/public/orange/relay'
@@ -114,8 +150,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GamesRoute: typeof GamesRoute
   ServersRoute: typeof ServersRoute
+  TasksRoute: typeof TasksRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
+  WalletRoute: typeof WalletRoute
   ApiPublicOrangeAppRoute: typeof ApiPublicOrangeAppRoute
   ApiPublicOrangeBotRoute: typeof ApiPublicOrangeBotRoute
   ApiPublicOrangeRelayRoute: typeof ApiPublicOrangeRelayRoute
@@ -131,6 +170,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servers': {
       id: '/servers'
       path: '/servers'
@@ -138,11 +184,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tonconnect-manifest.json': {
       id: '/tonconnect-manifest.json'
       path: '/tonconnect-manifest.json'
       fullPath: '/tonconnect-manifest.json'
       preLoaderRoute: typeof TonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/orange/app': {
@@ -178,8 +238,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GamesRoute: GamesRoute,
   ServersRoute: ServersRoute,
+  TasksRoute: TasksRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
+  WalletRoute: WalletRoute,
   ApiPublicOrangeAppRoute: ApiPublicOrangeAppRoute,
   ApiPublicOrangeBotRoute: ApiPublicOrangeBotRoute,
   ApiPublicOrangeRelayRoute: ApiPublicOrangeRelayRoute,
