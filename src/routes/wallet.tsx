@@ -52,7 +52,6 @@ function WalletPage() {
         <p className="text-[12px] font-medium uppercase tracking-wide text-muted-foreground">Available</p>
         <p className="font-display mt-1 text-[44px] leading-none text-sky-shadow tabular-nums">{fmt(balance)}</p>
         <p className="mt-1 font-medium">{ORANGE.coin.symbol}</p>
-        <p className="mt-3 text-[13px] text-muted-foreground">Mined in total: {fmt(me?.user.totalMined ?? 0)} DOGS</p>
       </Glass>
 
       <SectionTitle>NEW WITHDRAWAL</SectionTitle>

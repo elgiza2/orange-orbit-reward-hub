@@ -29,10 +29,10 @@ export function Amount({ value, digits = 0, className, coin = true }: { value: n
   );
 }
 
-export function PageHeading({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+export function PageHeading({ title }: { kicker?: string; title: string; sub?: string }) {
+  const sub = undefined as string | undefined;
   return (
     <header className="px-1 pb-5 pt-2 text-center">
-      <p className="font-display animate-rise text-[22px] leading-none text-foreground text-sky-shadow">{kicker}</p>
       <h1
         className="font-display animate-spring mt-2 text-[46px] leading-[0.95] text-foreground text-sky-shadow"
         style={{ animationDelay: "0.1s" }}

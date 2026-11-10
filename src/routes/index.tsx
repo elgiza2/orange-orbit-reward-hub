@@ -111,36 +111,9 @@ function MinePage() {
         <MiniStat label="Friends" value={`${me?.user.refCount ?? 0}`} />
       </div>
 
-      <SectionTitle
-        action={
-          <Link to="/tasks" className="flex items-center text-[15px] font-medium text-foreground text-soft-shadow">
-            invite friends <ChevronRight className="h-4 w-4" />
-          </Link>
-        }
-      >
-        GROW YOUR FARM
-      </SectionTitle>
-      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
-        {FARM.map((c, i) => (
-          <Link
-            key={c.to}
-            to={c.to}
-            className="group animate-rise relative h-[168px] w-[230px] shrink-0 snap-start overflow-hidden rounded-[18px] shadow-card transition-transform hover:-translate-y-1"
-            style={{ animationDelay: `${0.3 + i * 0.08}s` }}
-          >
-            <img src={c.img} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-4 pt-10">
-              <p className="font-display text-[22px] leading-none text-foreground">{c.title}</p>
-              <p className="mt-1 text-[13px] text-foreground">{c.text}</p>
-            </div>
-            <Play className="absolute left-4 top-4 h-5 w-5 fill-current text-foreground" />
-          </Link>
-        ))}
-      </div>
-
       <button
         onClick={() => openExternal(ORANGE.coin.dyorUrl)}
-        className="glass-sage mt-5 flex w-full items-center justify-between rounded-full border border-border px-5 py-3 text-[15px] font-medium"
+        className="glass-sage mt-3 flex w-full items-center justify-between rounded-full border border-border px-5 py-3 text-[15px] font-medium"
       >
         <span>DOGS on DYOR</span>
         <ChevronRight className="h-4 w-4" />
