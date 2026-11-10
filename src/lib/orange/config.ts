@@ -31,7 +31,7 @@ export const ORANGE = {
 } as const;
 
 export const refLink = (tgId: number | string) =>
-  `https://t.me/${ORANGE.botUsername}?start=ref_${tgId}`;
+  `https://t.me/${ORANGE.botUsername}?startapp=ref_${tgId}`;
 
 /** Mirrors orange_session_hours() / orange_base_rate() in the database. */
 export const MINING = { sessionHours: 6, baseRate: 10, boostMinutes: 60 } as const;

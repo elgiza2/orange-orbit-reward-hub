@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, Gift, Play, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Amount, Glass, Progress, SectionTitle } from "@/components/orange/bits";
-import { DemoNotice } from "@/components/orange/DemoNotice";
 import { fmt, fmtDuration, useLivePending, useMe, useRun } from "@/hooks/use-orange";
 import { watchAd } from "@/lib/orange/ads";
 import { call } from "@/lib/orange/api";
@@ -45,7 +44,6 @@ function MinePage() {
 
   return (
     <div>
-      {mode === "demo" && <DemoNotice />}
 
       <section className="pt-2 text-center">
         <p className="font-display animate-rise text-[20px] leading-none text-foreground text-sky-shadow">YOUR BALANCE</p>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Amount, Glass, PageHeading, Progress, SectionTitle } from "@/components/orange/bits";
-import { DemoNotice } from "@/components/orange/DemoNotice";
 import { fmt, useMe, useOrangeQuery, useRun } from "@/hooks/use-orange";
 import { watchAd } from "@/lib/orange/ads";
 import { call } from "@/lib/orange/api";
@@ -86,7 +85,6 @@ function TasksPage() {
 
   return (
     <div>
-      {mode === "demo" && <DemoNotice />}
       <PageHeading kicker="EARN MORE" title="TASKS" sub="Check in daily, invite friends and finish milestones." />
 
       <Glass className="p-4">

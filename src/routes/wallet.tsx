@@ -3,7 +3,6 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Glass, PageHeading, SectionTitle } from "@/components/orange/bits";
-import { DemoNotice } from "@/components/orange/DemoNotice";
 import { fmt, useMe, useOrangeQuery, useRun } from "@/hooks/use-orange";
 import { call } from "@/lib/orange/api";
 import { ORANGE } from "@/lib/orange/config";
@@ -45,7 +44,6 @@ function WalletPage() {
 
   return (
     <div>
-      {mode === "demo" && <DemoNotice />}
       <PageHeading kicker="WITHDRAW" title="WALLET" sub="Send your DOGS to any TON wallet." />
 
       <Glass className="p-5 text-center">
