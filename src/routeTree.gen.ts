@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServersRouteImport } from './routes/servers'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as ApiPublicOrangeAppRouteImport } from './routes/api/public/orange/app'
 import { Route as ApiPublicOrangeBotRouteImport } from './routes/api/public/orange/bot'
@@ -19,6 +20,11 @@ import { Route as ApiPublicOrangeTickRouteImport } from './routes/api/public/ora
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServersRoute = ServersRouteImport.update({
+  id: '/servers',
+  path: '/servers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TonconnectManifestDotjsonRoute =
@@ -50,6 +56,7 @@ const ApiPublicOrangeTickRoute = ApiPublicOrangeTickRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/servers': typeof ServersRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/servers': typeof ServersRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
@@ -67,6 +75,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/servers': typeof ServersRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
   '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/servers'
     | '/tonconnect-manifest.json'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/servers'
     | '/tonconnect-manifest.json'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/servers'
     | '/tonconnect-manifest.json'
     | '/api/public/orange/app'
     | '/api/public/orange/bot'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServersRoute: typeof ServersRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   ApiPublicOrangeAppRoute: typeof ApiPublicOrangeAppRoute
   ApiPublicOrangeBotRoute: typeof ApiPublicOrangeBotRoute
@@ -116,6 +129,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servers': {
+      id: '/servers'
+      path: '/servers'
+      fullPath: '/servers'
+      preLoaderRoute: typeof ServersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tonconnect-manifest.json': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServersRoute: ServersRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
   ApiPublicOrangeAppRoute: ApiPublicOrangeAppRoute,
   ApiPublicOrangeBotRoute: ApiPublicOrangeBotRoute,
