@@ -18,7 +18,7 @@ const TABS = [
 function Header() {
   const { data, mode } = useMe();
   return (
-    <div className="animate-drop flex items-center justify-between px-4 pt-[max(env(safe-area-inset-top),14px)]">
+    <div className="animate-drop flex items-center justify-between px-4 pt-[max(var(--tg-top,0px),env(safe-area-inset-top),14px)]">
       <Link to="/" className="flex items-center gap-2">
         <img src={logo} alt="" width={384} height={384} className="h-9 w-9 drop-shadow" />
         <span className="font-display text-[26px] leading-none text-foreground text-sky-shadow">{ORANGE.appName}</span>

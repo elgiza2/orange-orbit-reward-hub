@@ -9,6 +9,10 @@ type WebApp = {
   setHeaderColor?: (c: string) => void;
   setBackgroundColor?: (c: string) => void;
   disableVerticalSwipes?: () => void;
+  requestFullscreen?: () => void;
+  isVersionAtLeast?: (v: string) => boolean;
+  contentSafeAreaInset?: { top: number };
+  safeAreaInset?: { top: number };
   openLink: (url: string) => void;
   openTelegramLink: (url: string) => void;
   HapticFeedback?: {
@@ -32,6 +36,15 @@ export function bootTelegram() {
   app.ready();
   app.expand();
   app.disableVerticalSwipes?.();
+  try {
+    if (app.isVersionAtLeast?.("8.0")) app.requestFullscreen?.();
+  } catch {
+    /* desktop clients may refuse fullscreen */
+  }
+  const setTop = () =>
+    document.documentElement.style.setProperty("--tg-top", `${(app.safeAreaInset?.top ?? 0) + (app.contentSafeAreaInset?.top ?? 0)}px`);
+  setTop();
+  setTimeout(setTop, 600);
   try {
     app.setHeaderColor?.("#5f9ad6");
     app.setBackgroundColor?.("#5f9ad6");
