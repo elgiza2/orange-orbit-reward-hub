@@ -29,28 +29,59 @@ async function claimKey(sb: Db, key: string, kind: string): Promise<boolean> {
   return !error;
 }
 
+/** Collects the final text from a streamed Responses API reply. */
+async function readOutputText(body: ReadableStream<Uint8Array>): Promise<string> {
+  const reader = body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  let text = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let idx: number;
+    while ((idx = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, idx).trim();
+      buf = buf.slice(idx + 1);
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      try {
+        const ev = JSON.parse(payload) as { type?: string; delta?: string };
+        if (ev.type === "response.output_text.delta" && ev.delta) text += ev.delta;
+      } catch {
+        /* ignore partial lines */
+      }
+    }
+  }
+  return text;
+}
+
 async function generateNews(topic: string, fallbackIndex: number): Promise<string> {
   const key = process.env["LOVABLE_API_KEY"];
   if (key) {
     try {
-      const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
         method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        headers: { "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "fetch", "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
-          messages: [
+          model: "openai/gpt-6-astra",
+          stream: true,
+          store: false,
+          reasoning: { effort: "low", summary: "auto" },
+          include: ["reasoning.encrypted_content"],
+          input: [
             {
-              role: "system",
+              role: "developer",
               content:
-                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions, boost with short videos, buy mining servers with GRAM, complete tasks, play two mini games and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Start with one emoji and a bold title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit.",
+                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions, boost with short videos, buy mining servers with GRAM, complete tasks, play two mini games and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Start with one emoji and a bold title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit. Output only the post.",
             },
             { role: "user", content: `Write today's post about ${topic}. Make it different from a generic post.` },
           ],
         }),
       });
-      if (res.ok) {
-        const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-        const raw = j.choices?.[0]?.message?.content?.trim() ?? "";
+      if (res.ok && res.body) {
+        const raw = (await readOutputText(res.body)).trim();
         const clean = raw
           .replace(/<(?!\/?(b|i)>)[^>]*>/g, "")
           .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
