@@ -18,3 +18,4 @@
 - [ ] Notify admins on every withdrawal request
 - [ ] Make payments automatic (clarify: withdrawals vs server purchases)
 - [ ] Declutter pages (less text/content)
+- [ ] Daily bold no-emoji posts in channel + bot with button to https://t.me/sramaibot?startapp
