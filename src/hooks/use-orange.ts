@@ -66,7 +66,7 @@ function demoMe(): Me {
       endsAt: startedAt + MINING.sessionHours * 3600_000,
       lastTick: startedAt,
       pending: 0,
-      rate: 140,
+      rate: 110,
       boostUntil: null,
       sessionHours: MINING.sessionHours,
       baseRate: MINING.baseRate,

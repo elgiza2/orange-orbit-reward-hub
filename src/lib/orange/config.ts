@@ -34,7 +34,7 @@ export const refLink = (tgId: number | string) =>
   `https://t.me/${ORANGE.botUsername}?startapp=ref_${tgId}`;
 
 /** Mirrors orange_session_hours() / orange_base_rate() in the database. */
-export const MINING = { sessionHours: 6, baseRate: 40, boostMinutes: 60 } as const;
+export const MINING = { sessionHours: 6, baseRate: 10, boostMinutes: 60 } as const;
 
 /** Open-source arcade games: DOGS per minute played, capped per round. */
 export const ARCADE = { perMinute: 5, maxReward: 25, minSeconds: 45 } as const;
