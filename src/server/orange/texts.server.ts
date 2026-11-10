@@ -12,24 +12,24 @@ const em = (id: string, fallback: string) => `<tg-emoji emoji-id="${id}">${fallb
 
 export function welcomeText(name: string) {
   return [
-    `${em("6021559731133355401", "🌟")} <b>Welcome to Orange, ${esc(name)}</b>`,
+    `${em("6008118472066732010", "🔥")} <b>Welcome to Orange, ${esc(name)}</b>`,
     ``,
     `<b>Mine real ${coin} every day — right here in Telegram.</b>`,
     ``,
-    `${em("6021669136835286384", "💰")} <b>Mine</b> — one tap, ${MINING.sessionHours} hours of mining`,
-    `${em("6021717412267693268", "🚀")} <b>Boost</b> — servers, videos, tasks and games`,
-    `${em("5771887475421090729", "👤")} <b>Invite</b> — 10% of what friends mine`,
-    `${em("6021393580323508361", "🏦")} <b>Withdraw</b> — straight to your TON wallet`,
+    `${em("5992430854909989581", "🪙")} <b>Mine</b> — one tap, ${MINING.sessionHours} hours of mining`,
+    `${em("5843553939672274145", "⚡️")} <b>Boost</b> — servers, videos, tasks and games`,
+    `${em("5942877472163892475", "👥")} <b>Invite</b> — 10% of what friends mine`,
+    `${em("5769403330761593044", "👛")} <b>Withdraw</b> — straight to your TON wallet`,
   ].join("\n");
 }
 
 export function welcomeKeyboard(tgId: number): InlineButton[][] {
   const share = `https://t.me/share/url?url=${encodeURIComponent(refLink(tgId))}&text=${encodeURIComponent(`Mine ${coin} with me on Orange!`)}`;
   return [
-    [{ ...openApp("Start mining"), icon_custom_emoji_id: "6021808207876330558" }],
+    [{ ...openApp("Start mining"), icon_custom_emoji_id: "5843553939672274145" }],
     [
-      { text: "Invite friends", url: share, style: "primary", icon_custom_emoji_id: "5771887475421090729" },
-      { text: "Community", url: ORANGE.communityUrl, style: "primary", icon_custom_emoji_id: "5886506997066502636" },
+      { text: "Invite friends", url: share, style: "primary", icon_custom_emoji_id: "5942877472163892475" },
+      { text: "Community", url: ORANGE.communityUrl, style: "primary", icon_custom_emoji_id: "5771695636411847302" },
     ],
     [{ text: "Daily gift & tasks", web_app: { url: `${ORANGE.appUrl}/tasks` }, style: "danger", icon_custom_emoji_id: "6032937473162614352" }],
   ];
