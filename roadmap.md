@@ -19,4 +19,4 @@
 - [x] Make payments automatic (clarify: withdrawals vs server purchases)
 - [x] Declutter pages (less text/content)
 - [x] Daily bold no-emoji posts in channel + bot with button to https://t.me/sramaibot?startapp
-- [ ] Referral link as startapp=ref_ID
+- [x] Referral link as startapp=ref_ID
