@@ -345,3 +345,9 @@
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+@utility glass-frost {
+  background: oklch(0.8 0.035 150 / 0.32);
+  backdrop-filter: blur(48px) saturate(1.6) brightness(1.05);
+  -webkit-backdrop-filter: blur(48px) saturate(1.6) brightness(1.05);
+}

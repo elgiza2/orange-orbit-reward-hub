@@ -91,7 +91,7 @@ export function giftText(name: string, amount: number) {
 export const FALLBACK_NEWS: string[] = [
   `🍊 <b>Orange tip of the day</b>\n\nStart every session with a quick video and keep your miner running around the clock. Six hours on, one tap to restart — consistency beats everything.\n\n<b>Open Orange and keep mining ${coin} 👇</b>`,
   `⚡ <b>Boost hour</b>\n\nWatch one short video during a session and your speed doubles for a full hour. Stack them through the day and watch your balance climb.\n\n<b>Boost your miner now 👇</b>`,
-  `🎮 <b>Game time</b>\n\nOrange Catch and the Lucky Wheel are live. A few rounds between sessions add up fast.\n\n<b>Play and earn ${coin} 👇</b>`,
+  `🎮 <b>Game time</b>\n\n2048, Hextris, Clumsy Bird and the Lucky Wheel are live. A few rounds between sessions add up fast.\n\n<b>Play and earn ${coin} 👇</b>`,
   `👥 <b>Your squad pays you</b>\n\nEvery friend you invite brings 300 ${coin} instantly and 10% of everything they mine — forever.\n\n<b>Grab your invite link in the app 👇</b>`,
   `🖥 <b>Servers = speed</b>\n\nAdd a server to your farm and every session mines faster for 30 days. Pick the size that fits you.\n\n<b>See all servers 👇</b>`,
   `✅ <b>Tasks refreshed</b>\n\nNew video and invite milestones are waiting with big ${coin} rewards. Check what you can claim today.\n\n<b>Open tasks 👇</b>`,

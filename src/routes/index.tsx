@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, Gift, Play, Zap } from "lucide-react";
-import logo from "@/assets/orange-logo.png";
 import { Button } from "@/components/ui/button";
 import { Amount, Glass, Progress, SectionTitle } from "@/components/orange/bits";
 import { DemoNotice } from "@/components/orange/DemoNotice";
@@ -73,7 +72,6 @@ function MinePage() {
 
       <Glass className="animate-rise mt-5 p-5" >
         <div className="flex items-center gap-4">
-          <img src={logo} alt="" width={384} height={384} className={`h-20 w-20 drop-shadow-lg ${m?.active && !live.ended ? "animate-bob" : ""}`} />
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
               {!m?.active ? "Miner idle" : live.ended ? "Session complete" : "Mining now"}
