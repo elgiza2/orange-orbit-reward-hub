@@ -10,33 +10,168 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R101RouteImport } from './routes/101'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as ServersRouteImport } from './routes/servers'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
+import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as ApiPublicOrangeAppRouteImport } from './routes/api/public/orange/app'
+import { Route as ApiPublicOrangeBotRouteImport } from './routes/api/public/orange/bot'
+import { Route as ApiPublicOrangeRelayRouteImport } from './routes/api/public/orange/relay'
+import { Route as ApiPublicOrangeTickRouteImport } from './routes/api/public/orange/tick'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R101Route = R101RouteImport.update({
+  id: '/101',
+  path: '/101',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServersRoute = ServersRouteImport.update({
+  id: '/servers',
+  path: '/servers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TonconnectManifestDotjsonRoute =
+  TonconnectManifestDotjsonRouteImport.update({
+    id: '/tonconnect-manifest.json',
+    path: '/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeAppRoute = ApiPublicOrangeAppRouteImport.update({
+  id: '/api/public/orange/app',
+  path: '/api/public/orange/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeBotRoute = ApiPublicOrangeBotRouteImport.update({
+  id: '/api/public/orange/bot',
+  path: '/api/public/orange/bot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeRelayRoute = ApiPublicOrangeRelayRouteImport.update({
+  id: '/api/public/orange/relay',
+  path: '/api/public/orange/relay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeTickRoute = ApiPublicOrangeTickRouteImport.update({
+  id: '/api/public/orange/tick',
+  path: '/api/public/orange/tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/games': typeof GamesRoute
+  '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/games': typeof GamesRoute
+  '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/games': typeof GamesRoute
+  '/servers': typeof ServersRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/101'
+    | '/games'
+    | '/servers'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/101'
+    | '/games'
+    | '/servers'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
+  id:
+    | '__root__'
+    | '/'
+    | '/101'
+    | '/games'
+    | '/servers'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R101Route: typeof R101Route
+  GamesRoute: typeof GamesRoute
+  ServersRoute: typeof ServersRoute
+  TasksRoute: typeof TasksRoute
+  TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
+  WalletRoute: typeof WalletRoute
+  ApiPublicOrangeAppRoute: typeof ApiPublicOrangeAppRoute
+  ApiPublicOrangeBotRoute: typeof ApiPublicOrangeBotRoute
+  ApiPublicOrangeRelayRoute: typeof ApiPublicOrangeRelayRoute
+  ApiPublicOrangeTickRoute: typeof ApiPublicOrangeTickRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +183,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/101': {
+      id: '/101'
+      path: '/101'
+      fullPath: '/101'
+      preLoaderRoute: typeof R101RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servers': {
+      id: '/servers'
+      path: '/servers'
+      fullPath: '/servers'
+      preLoaderRoute: typeof ServersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tonconnect-manifest.json': {
+      id: '/tonconnect-manifest.json'
+      path: '/tonconnect-manifest.json'
+      fullPath: '/tonconnect-manifest.json'
+      preLoaderRoute: typeof TonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/app': {
+      id: '/api/public/orange/app'
+      path: '/api/public/orange/app'
+      fullPath: '/api/public/orange/app'
+      preLoaderRoute: typeof ApiPublicOrangeAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/bot': {
+      id: '/api/public/orange/bot'
+      path: '/api/public/orange/bot'
+      fullPath: '/api/public/orange/bot'
+      preLoaderRoute: typeof ApiPublicOrangeBotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/relay': {
+      id: '/api/public/orange/relay'
+      path: '/api/public/orange/relay'
+      fullPath: '/api/public/orange/relay'
+      preLoaderRoute: typeof ApiPublicOrangeRelayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/tick': {
+      id: '/api/public/orange/tick'
+      path: '/api/public/orange/tick'
+      fullPath: '/api/public/orange/tick'
+      preLoaderRoute: typeof ApiPublicOrangeTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R101Route: R101Route,
+  GamesRoute: GamesRoute,
+  ServersRoute: ServersRoute,
+  TasksRoute: TasksRoute,
+  TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
+  WalletRoute: WalletRoute,
+  ApiPublicOrangeAppRoute: ApiPublicOrangeAppRoute,
+  ApiPublicOrangeBotRoute: ApiPublicOrangeBotRoute,
+  ApiPublicOrangeRelayRoute: ApiPublicOrangeRelayRoute,
+  ApiPublicOrangeTickRoute: ApiPublicOrangeTickRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
