@@ -45,7 +45,7 @@ describe("Orange rules", () => {
   it("mines DOGS in 6-hour sessions and pays to the treasury wallet", () => {
     expect(ORANGE.coin.symbol).toBe("DOGS");
     expect(MINING.sessionHours).toBe(6);
-    expect(MINING.baseRate).toBe(10);
+    expect(MINING.baseRate).toBe(40);
     expect(ORANGE.treasury).toBe("UQAp1QxnLJ2z44IooUovvtVShw7hJBEdxCRV3RlbCYC3D8qj");
   });
 
