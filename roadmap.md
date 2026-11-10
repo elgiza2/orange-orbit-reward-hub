@@ -16,3 +16,5 @@
 - [x] Replace games with full open-source games, ad between rounds, maximize ad revenue
 - [x] Remove orange image from home; very heavy blur on bottom tab bar
 - [ ] Notify admins on every withdrawal request
+- [ ] Make payments automatic (clarify: withdrawals vs server purchases)
+- [ ] Declutter pages (less text/content)
