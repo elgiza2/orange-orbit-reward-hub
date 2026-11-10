@@ -3,6 +3,7 @@ import { type Db } from "./db.server";
 import { tg, type InlineButton } from "./telegram.server";
 import { FALLBACK_NEWS, giftText, pushFor } from "./texts.server";
 import { settlePayments } from "./ton.server";
+import { scheduledPost } from "./posts.server";
 
 /** Daily slots (UTC): each sends one push to every user and one community post. */
 const SLOTS = [
@@ -111,7 +112,7 @@ async function generateNews(topic: string, fallbackIndex: number): Promise<strin
 }
 
 async function postNews(sb: Db, slot: (typeof SLOTS)[number], dayIndex: number, slotIndex: number) {
-  const body = plainBold(await generateNews(slot.topic, dayIndex * 3 + slotIndex));
+  const body = plainBold(scheduledPost(new Date(), slotIndex) ?? (await generateNews(slot.topic, dayIndex * 3 + slotIndex)));
   await tg("sendPhoto", {
     chat_id: ORANGE.communityId,
     photo: `${ORANGE.appUrl}/images/orange-welcome.jpg`,
