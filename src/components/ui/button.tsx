@@ -16,7 +16,7 @@ const buttonVariants = cva(
         /** Translucent sage pill with white text. */
         sage: "glass-sage text-secondary-foreground border border-border hover:-translate-y-0.5",
         /** Warm orange for money moments (claim, buy). */
-        orange: "bg-gradient-orange text-primary-foreground [color:var(--color-primary)] shadow-pill hover:-translate-y-0.5",
+        orange: "bg-gradient-orange text-foreground text-soft-shadow shadow-pill hover:-translate-y-0.5",
         destructive: "bg-destructive text-destructive-foreground shadow-pill",
         outline: "border border-border bg-transparent text-foreground hover:bg-muted",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
