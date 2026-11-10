@@ -17,6 +17,7 @@ import { Shell } from "@/components/orange/Shell";
 import { Toaster } from "@/components/ui/sonner";
 import { bootTelegram } from "@/lib/orange/telegram";
 import { ORANGE } from "@/lib/orange/config";
+import { startInAppAds } from "@/lib/orange/ads";
 
 function NotFoundComponent() {
   return (
@@ -111,6 +112,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
     bootTelegram();
+    if (!import.meta.env.DEV) startInAppAds();
   }, []);
 
   return (
