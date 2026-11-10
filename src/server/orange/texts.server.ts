@@ -8,31 +8,30 @@ export const openApp = (text = "🍊 Open Orange", path = "/"): InlineButton => 
   style: "success",
 });
 
+const em = (id: string, fallback: string) => `<tg-emoji emoji-id="${id}">${fallback}</tg-emoji>`;
+
 export function welcomeText(name: string) {
   return [
-    `🍊 <b>Welcome to Orange, ${esc(name)}!</b>`,
+    `${em("6021559731133355401", "🌟")} <b>Welcome to Orange, ${esc(name)}</b>`,
     ``,
     `<b>Mine real ${coin} every day — right here in Telegram.</b>`,
     ``,
-    `⛏ <b>Mine</b> — one tap starts a ${MINING.sessionHours}-hour session`,
-    `⚡ <b>Boost</b> — servers, videos and tasks speed you up`,
-    `🎮 <b>Play</b> — quick games that pay ${coin}`,
-    `👥 <b>Invite</b> — earn 10% of everything your friends mine`,
-    `💸 <b>Withdraw</b> — straight to your TON wallet`,
-    ``,
-    `<b>Tap “Start mining” and grab your first ${coin} 👇</b>`,
+    `${em("6021669136835286384", "💰")} <b>Mine</b> — one tap, ${MINING.sessionHours} hours of mining`,
+    `${em("6021717412267693268", "🚀")} <b>Boost</b> — servers, videos, tasks and games`,
+    `${em("5771887475421090729", "👤")} <b>Invite</b> — 10% of what friends mine`,
+    `${em("6021393580323508361", "🏦")} <b>Withdraw</b> — straight to your TON wallet`,
   ].join("\n");
 }
 
 export function welcomeKeyboard(tgId: number): InlineButton[][] {
-  const share = `https://t.me/share/url?url=${encodeURIComponent(refLink(tgId))}&text=${encodeURIComponent(`🍊 Mine ${coin} with me on Orange!`)}`;
+  const share = `https://t.me/share/url?url=${encodeURIComponent(refLink(tgId))}&text=${encodeURIComponent(`Mine ${coin} with me on Orange!`)}`;
   return [
-    [openApp("⛏ Start mining")],
+    [{ ...openApp("Start mining"), icon_custom_emoji_id: "6021808207876330558" }],
     [
-      { text: "👥 Invite friends", url: share, style: "primary" },
-      { text: "📣 Community", url: ORANGE.communityUrl, style: "primary" },
+      { text: "Invite friends", url: share, style: "primary", icon_custom_emoji_id: "5771887475421090729" },
+      { text: "Community", url: ORANGE.communityUrl, style: "primary", icon_custom_emoji_id: "5886506997066502636" },
     ],
-    [{ text: "🎁 Daily gift & tasks", web_app: { url: `${ORANGE.appUrl}/tasks` }, style: "danger" }],
+    [{ text: "Daily gift & tasks", web_app: { url: `${ORANGE.appUrl}/tasks` }, style: "danger", icon_custom_emoji_id: "6032937473162614352" }],
   ];
 }
 
