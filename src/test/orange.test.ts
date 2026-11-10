@@ -49,6 +49,6 @@ describe("Orange rules", () => {
   });
 
   it("builds the same payment comment wallets expect", () => {
-    expect(commentPayload("orange-abc123")).toBe("REPLACE_ME");
+    expect(commentPayload("orange-abc123")).toBe("te6cckEBAQEAEwAAIgAAAABvcmFuZ2UtYWJjMTIzmuidaw==");
   });
 });
