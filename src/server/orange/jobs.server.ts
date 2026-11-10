@@ -130,7 +130,7 @@ async function sendPushBatch(sb: Db, key: string, slot: (typeof SLOTS)[number], 
     await sb.from("orange_jobs").update({ done: true }).eq("key", key);
     return "done";
   }
-  const last = Number(users[users.length - 1].tg_id);
+  const last = Number(users[users.length - 1]!.tg_id);
   const { data: claimed } = await sb
     .from("orange_jobs")
     .update({ cursor_id: last, sent: job.sent + users.length })
