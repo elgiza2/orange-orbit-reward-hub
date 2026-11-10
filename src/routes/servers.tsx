@@ -122,7 +122,7 @@ function ServersPage() {
 
 function PaySheet({ intent, onClose }: { intent: Intent | null; onClose: () => void }) {
   const { run, busy } = useRun();
-  const [checking, setChecking] = useState(false);
+  const [checking, setChecking] = useState(true);
   const amount = intent ? Number(intent.amountNano) / 1e9 : 0;
 
   useEffect(() => {
@@ -143,7 +143,7 @@ function PaySheet({ intent, onClose }: { intent: Intent | null; onClose: () => v
       } catch (e) {
         toast.error(errorMessage(e));
       }
-      if (++tries < 24) setTimeout(tick, 5000);
+      if (++tries < 120) setTimeout(tick, 5000);
       else {
         setChecking(false);
         toast("Still waiting for the network — we'll activate it automatically once it arrives.");
@@ -164,13 +164,9 @@ function PaySheet({ intent, onClose }: { intent: Intent | null; onClose: () => v
 
   return (
     <Sheet open onClose={onClose} title={intent.server}>
-      <p className="text-[15px]">
-        Send exactly <b>{amount} {ORANGE.payCurrency}</b> with the comment below. Your server switches on as soon as the payment lands.
+      <p className="text-center text-[15px]">
+        Pay <b>{amount} {ORANGE.payCurrency}</b> — your server turns on automatically.
       </p>
-      <div className="mt-4 grid gap-2">
-        <CopyRow label="Address" value={intent.address} onCopy={() => copy(intent.address, "Address")} />
-        <CopyRow label="Comment" value={intent.memo} onCopy={() => copy(intent.memo, "Comment")} />
-      </div>
       <div className="mt-5 grid gap-2.5">
         <Button
           size="lg"
@@ -197,15 +193,11 @@ function PaySheet({ intent, onClose }: { intent: Intent | null; onClose: () => v
         >
           Open in Tonkeeper
         </Button>
-        <Button variant="sage" onClick={() => setChecking(true)} disabled={checking}>
-          {checking ? (
-            <>
-              <Loader2 className="animate-spin" /> Checking the network…
-            </>
-          ) : (
-            "I've paid — check now"
-          )}
-        </Button>
+        {checking && (
+          <p className="flex items-center justify-center gap-2 text-[13px]">
+            <Loader2 className="h-4 w-4 animate-spin" /> Waiting for payment…
+          </p>
+        )}
       </div>
     </Sheet>
   );

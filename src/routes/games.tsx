@@ -108,7 +108,6 @@ function GamesPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3">
               <p className="font-display text-[22px] leading-none text-foreground">{g.title}</p>
-              <p className="mt-1 text-[12px] leading-snug text-foreground">{g.text}</p>
               <span className="mt-2 inline-flex h-8 items-center gap-1 rounded-full bg-primary px-3 text-[13px] font-semibold text-primary-foreground">
                 <Play className="h-3.5 w-3.5 fill-current" /> {busy === `play-${g.id}` ? "Video…" : "Play"}
               </span>
@@ -116,10 +115,7 @@ function GamesPage() {
           </button>
         ))}
       </div>
-      <Glass className="mt-4 px-4 py-3 text-center text-[14px]">
-        Arcade pays <b>{ARCADE.perMinute} DOGS/min</b> (up to {ARCADE.maxReward} per round) · Played today: <b>{me?.user.gamesToday ?? 0}</b>/30
-      </Glass>
-      <p className="mt-3 px-2 text-center text-[11px] text-foreground text-soft-shadow">
+      <p className="mt-4 px-2 text-center text-[10px] opacity-80 text-foreground text-soft-shadow">
         2048 (MIT) by Gabriele Cirulli · Hextris (GPLv3) · Clumsy Bird (GPLv3) by Ellison Leão
       </p>
 

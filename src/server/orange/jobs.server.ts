@@ -12,6 +12,19 @@ const SLOTS = [
 ];
 
 const BATCH = 24;
+const START_APP = `https://t.me/${ORANGE.botUsername}?startapp`;
+const OPEN_BUTTON: InlineButton[][] = [[{ text: "Open Orange", url: START_APP, style: "success" }]];
+
+/** Daily posts: no emoji, everything bold. */
+function plainBold(html: string): string {
+  const text = html
+    .replace(/<\/?b>/g, "")
+    .replace(/\p{Extended_Pictographic}|\u{FE0F}|\u{200D}/gu, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n[ \t]+/g, "\n")
+    .trim();
+  return `<b>${text}</b>`;
+}
 
 async function pool<T>(items: T[], size: number, fn: (t: T) => Promise<void>) {
   let i = 0;
@@ -74,7 +87,7 @@ async function generateNews(topic: string, fallbackIndex: number): Promise<strin
             {
               role: "developer",
               content:
-                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions at a small base speed, boost with short videos, buy mining servers with GRAM, complete tasks, play two mini games and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Start with one emoji and a bold title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit. Output only the post.",
+                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions at a small base speed, boost with short videos, buy mining servers with GRAM, complete tasks, play games (2048, Hextris, Clumsy Bird, Lucky Wheel) and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Never use emoji. Start with a short title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit. Output only the post.",
             },
             { role: "user", content: `Write today's post about ${topic}. Make it different from a generic post.` },
           ],
@@ -98,18 +111,16 @@ async function generateNews(topic: string, fallbackIndex: number): Promise<strin
 }
 
 async function postNews(sb: Db, slot: (typeof SLOTS)[number], dayIndex: number, slotIndex: number) {
-  const body = await generateNews(slot.topic, dayIndex * 3 + slotIndex);
+  const body = plainBold(await generateNews(slot.topic, dayIndex * 3 + slotIndex));
   await tg("sendPhoto", {
     chat_id: ORANGE.communityId,
     photo: `${ORANGE.appUrl}/images/orange-welcome.jpg`,
     caption: body,
     parse_mode: "HTML",
-    reply_markup: {
-      inline_keyboard: [[{ text: "🍊 Open Orange", url: `https://t.me/${ORANGE.botUsername}?start=news`, style: "success" }]],
-    },
+    reply_markup: { inline_keyboard: OPEN_BUTTON },
   }).then(async (r) => {
     if (!r.ok) {
-      await tg("sendMessage", { chat_id: ORANGE.communityId, text: body, parse_mode: "HTML" });
+      await tg("sendMessage", { chat_id: ORANGE.communityId, text: body, parse_mode: "HTML", reply_markup: { inline_keyboard: OPEN_BUTTON } });
     }
   });
   await sb.from("orange_news").insert({ body });
@@ -158,8 +169,8 @@ async function sendPushBatch(sb: Db, key: string, slot: (typeof SLOTS)[number], 
       buttons = [[{ text: `🎁 Claim ${g.amount} ${ORANGE.coin.symbol}`, callback_data: `gift:${g.id}`, style: "success" }]];
     } else {
       const p = pushFor(slot.push, dayIndex);
-      text = p.text(name);
-      buttons = p.buttons;
+      text = plainBold(p.text(name));
+      buttons = OPEN_BUTTON;
     }
     const r = await tg("sendMessage", { chat_id: uid, text, parse_mode: "HTML", reply_markup: { inline_keyboard: buttons } });
     if (!r.ok && (r.error_code === 403 || r.error_code === 400)) {
