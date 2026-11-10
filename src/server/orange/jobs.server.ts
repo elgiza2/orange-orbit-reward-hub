@@ -101,7 +101,7 @@ async function postNews(sb: Db, slot: (typeof SLOTS)[number], dayIndex: number, 
   const body = await generateNews(slot.topic, dayIndex * 3 + slotIndex);
   await tg("sendPhoto", {
     chat_id: ORANGE.communityId,
-    photo: `${ORANGE.backendUrl}/images/orange-welcome.jpg`,
+    photo: `${ORANGE.appUrl}/images/orange-welcome.jpg`,
     caption: body,
     parse_mode: "HTML",
     reply_markup: {
