@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Orange project rules
+
+- All Orange data lives in `orange_*` tables/functions in a Supabase project shared with other bots; never read or change non-`orange_` tables. Why: other bots use the same database.
+- Orange tables are server-only (RLS on, no policies, service_role grants; functions revoked from anon/authenticated). Why: the mini app authenticates with Telegram initData, not Supabase Auth.
+- The mini app talks to one endpoint, `/api/public/orange/app`, which verifies Telegram initData (HMAC with the bot token) on every call. Why: the frontend is also served from Vercel, cross-origin.
+- Balance-changing logic (mining, ads, tasks, games, gifts, withdrawals, payments) lives in `orange_*` plpgsql functions with row locks. Why: atomic, no double-claims.
+- Frontend is deployed to Vercel (`vercel.json`, NITRO_PRESET=vercel) and calls the Lovable-hosted backend URL in `src/lib/orange/config.ts`; the bot webhook, cron tick and API run on Lovable. Why: user requirement.
+- Scheduled pushes/news/gifts run via `/api/public/orange/tick` (idempotent, time-gated), triggered by Vercel Cron through `/api/public/orange/relay` and lazily by bot traffic. Why: user-managed Supabase can't host managed HTTP cron.
+- Images used by the app are bundled from `src/assets` or `public/`, not lovable-assets pointers. Why: `/__l5e` asset URLs don't resolve on Vercel.
+- Mining constants exist in both SQL (`orange_base_rate`, `orange_session_hours`) and `MINING` in config.ts; change both together.
