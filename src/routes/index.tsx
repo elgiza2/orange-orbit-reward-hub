@@ -64,8 +64,8 @@ function MinePage() {
       {me && me.gifts.length > 0 && (
         <Glass className="animate-rise mt-5 flex items-center gap-3 p-3 pl-4">
           <Gift className="h-6 w-6 shrink-0 text-sun" />
-          <p className="flex-1 text-[15px] font-medium">A gift of {fmt(me.gifts[0].amount)} DOGS is waiting</p>
-          <Button size="sm" onClick={() => claimGift(me.gifts[0].id)} disabled={!!busy}>
+          <p className="flex-1 text-[15px] font-medium">A gift of {fmt(me.gifts[0]!.amount)} DOGS is waiting</p>
+          <Button size="sm" onClick={() => claimGift(me.gifts[0]!.id)} disabled={!!busy}>
             Claim
           </Button>
         </Glass>

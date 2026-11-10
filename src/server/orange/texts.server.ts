@@ -74,7 +74,7 @@ const PLAY_PUSHES: Push[] = [
 
 export function pushFor(kind: "mine" | "play", dayIndex: number): Push {
   const list = kind === "mine" ? MINE_PUSHES : PLAY_PUSHES;
-  return list[dayIndex % list.length];
+  return list[dayIndex % list.length] as Push;
 }
 
 export function giftText(name: string, amount: number) {

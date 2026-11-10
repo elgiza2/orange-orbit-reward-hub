@@ -116,18 +116,18 @@ const handlers: Record<string, Handler> = {
   me,
 
   "ad.record": async ({ sb, uid }, p) => {
-    const purpose = z.enum(["start", "boost", "game", "task"]).parse(p.purpose);
+    const purpose = z.enum(["start", "boost", "game", "task"]).parse(p["purpose"]);
     const id = await rpc<number>(sb, "orange_record_ad", { _uid: uid, _purpose: purpose });
     return { adId: id };
   },
 
   "mine.start": async (ctx, p) => {
-    const adId = z.number().int().parse(p.adId);
+    const adId = z.number().int().parse(p["adId"]);
     await rpc(ctx.sb, "orange_mining_start", { _uid: ctx.uid, _ad_id: adId });
     return me(ctx);
   },
   "mine.boost": async (ctx, p) => {
-    const adId = z.number().int().parse(p.adId);
+    const adId = z.number().int().parse(p["adId"]);
     await rpc(ctx.sb, "orange_mining_boost", { _uid: ctx.uid, _ad_id: adId });
     return me(ctx);
   },
@@ -137,7 +137,7 @@ const handlers: Record<string, Handler> = {
   },
 
   "gift.claim": async (ctx, p) => {
-    const id = z.string().uuid().parse(p.id);
+    const id = z.string().uuid().parse(p["id"]);
     const amount = await rpc<number>(ctx.sb, "orange_claim_gift", { _uid: ctx.uid, _gid: id });
     return { amount: num(amount) };
   },
@@ -150,7 +150,7 @@ const handlers: Record<string, Handler> = {
   },
 
   "pay.create": async ({ sb, uid }, p) => {
-    const serverId = z.string().min(1).max(40).parse(p.serverId);
+    const serverId = z.string().min(1).max(40).parse(p["serverId"]);
     const { data: s } = await sb.from("orange_servers").select("*").eq("id", serverId).eq("active", true).maybeSingle();
     if (!s) throw new ApiError("server_not_found");
     const memo = `orange-${crypto.randomUUID().replace(/-/g, "").slice(0, 10)}`;
@@ -165,7 +165,7 @@ const handlers: Record<string, Handler> = {
   },
 
   "pay.check": async ({ sb, uid }, p) => {
-    const id = z.string().uuid().parse(p.paymentId);
+    const id = z.string().uuid().parse(p["paymentId"]);
     const { data: pay } = await sb.from("orange_payments").select("status, user_id").eq("id", id).maybeSingle();
     if (!pay || Number(pay.user_id) !== uid) throw new ApiError("payment_not_found", 404);
     if (pay.status === "pending") await settlePayments(sb, id);
@@ -195,7 +195,7 @@ const handlers: Record<string, Handler> = {
   },
 
   "tasks.claim": async ({ sb, uid }, p) => {
-    const id = z.string().uuid().parse(p.taskId);
+    const id = z.string().uuid().parse(p["taskId"]);
     const { data: t } = await sb.from("orange_tasks").select("kind, chat_id").eq("id", id).maybeSingle();
     if (!t) throw new ApiError("task_not_found");
     if (t.kind === "channel" && t.chat_id && !(await isChannelMember(t.chat_id, uid))) throw new ApiError("not_joined");
@@ -214,14 +214,14 @@ const handlers: Record<string, Handler> = {
   },
 
   "game.start": async ({ sb, uid }, p) => {
-    const game = z.enum(["catch", "wheel"]).parse(p.game);
-    const adId = z.number().int().parse(p.adId);
+    const game = z.enum(["catch", "wheel"]).parse(p["game"]);
+    const adId = z.number().int().parse(p["adId"]);
     const sessionId = await rpc<string>(sb, "orange_game_start", { _uid: uid, _game: game, _ad_id: adId });
     return { sessionId };
   },
   "game.finish": async ({ sb, uid }, p) => {
-    const sessionId = z.string().uuid().parse(p.sessionId);
-    const score = z.number().int().min(0).max(10000).parse(p.score);
+    const sessionId = z.string().uuid().parse(p["sessionId"]);
+    const score = z.number().int().min(0).max(10000).parse(p["score"]);
     const { data: s } = await sb.from("orange_game_sessions").select("game, started_at, finished").eq("id", sessionId).eq("user_id", uid).maybeSingle();
     if (!s || s.finished || s.game !== "catch") throw new ApiError("session_invalid");
     const elapsed = (Date.now() - new Date(s.started_at).getTime()) / 1000;
@@ -232,24 +232,24 @@ const handlers: Record<string, Handler> = {
     return { reward, counted };
   },
   "game.spin": async ({ sb, uid }, p) => {
-    const sessionId = z.string().uuid().parse(p.sessionId);
+    const sessionId = z.string().uuid().parse(p["sessionId"]);
     const { data: s } = await sb.from("orange_game_sessions").select("game, finished").eq("id", sessionId).eq("user_id", uid).maybeSingle();
     if (!s || s.finished || s.game !== "wheel") throw new ApiError("session_invalid");
     const total = WHEEL_WEIGHTS.reduce((a, b) => a + b, 0);
     let roll = Math.random() * total;
     let index = 0;
     for (; index < WHEEL_WEIGHTS.length - 1; index++) {
-      roll -= WHEEL_WEIGHTS[index];
+      roll -= WHEEL_WEIGHTS[index] ?? 0;
       if (roll < 0) break;
     }
-    const reward = WHEEL_PRIZES[index];
+    const reward = WHEEL_PRIZES[index] ?? WHEEL_PRIZES[0];
     await rpc(sb, "orange_game_finish", { _uid: uid, _sid: sessionId, _score: index, _reward: reward });
     return { index, reward };
   },
 
   "withdraw.create": async ({ sb, uid, user }, p) => {
-    const amount = z.number().positive().max(1e12).parse(p.amount);
-    const address = z.string().trim().regex(TON_ADDRESS, "invalid_address").parse(p.address);
+    const amount = z.number().positive().max(1e12).parse(p["amount"]);
+    const address = z.string().trim().regex(TON_ADDRESS, "invalid_address").parse(p["address"]);
     await rpc(sb, "orange_withdraw", { _uid: uid, _amount: amount, _address: address });
     const who = user.username ? `@${esc(user.username)}` : esc(user.first_name ?? String(uid));
     await notifyOwners(
@@ -298,7 +298,7 @@ const handlers: Record<string, Handler> = {
   "admin.payments": async (ctx) => {
     requireRole(ctx, ["owner"]);
     const { data } = await ctx.sb.from("orange_payments").select("id, user_id, ref_id, amount_nano, status, created_at, confirmed_at").eq("status", "confirmed").order("confirmed_at", { ascending: false }).limit(50);
-    return (data ?? []).map((p) => ({ ...p, amount: num(p.amount_nano) / 1e9 }));
+    return (data ?? []).map((p) => ({ ...p, amount: num(p["amount_nano"]) / 1e9 }));
   },
   "admin.withdrawals": async (ctx) => {
     requireRole(ctx, ["owner"]);
@@ -307,9 +307,9 @@ const handlers: Record<string, Handler> = {
   },
   "admin.withdrawals.process": async (ctx, p) => {
     requireRole(ctx, ["owner"]);
-    const id = z.string().uuid().parse(p.id);
-    const status = z.enum(["paid", "rejected"]).parse(p.status);
-    const note = z.string().max(200).optional().nullable().parse(p.note) ?? null;
+    const id = z.string().uuid().parse(p["id"]);
+    const status = z.enum(["paid", "rejected"]).parse(p["status"]);
+    const note = z.string().max(200).optional().nullable().parse(p["note"]) ?? null;
     const { data: w } = await ctx.sb.from("orange_withdrawals").select("user_id, amount").eq("id", id).maybeSingle();
     await rpc(ctx.sb, "orange_withdraw_process", { _wid: id, _status: status, _note: note });
     if (w) {
@@ -331,7 +331,7 @@ const handlers: Record<string, Handler> = {
   },
   "admin.tasks.save": async (ctx, p) => {
     requireRole(ctx, ["owner", "tasks"]);
-    const t = TaskInput.parse(p.task);
+    const t = TaskInput.parse(p["task"]);
     const row = {
       title: t.title,
       description: t.description || null,
@@ -353,7 +353,7 @@ const handlers: Record<string, Handler> = {
   },
   "admin.tasks.delete": async (ctx, p) => {
     requireRole(ctx, ["owner", "tasks"]);
-    const id = z.string().uuid().parse(p.id);
+    const id = z.string().uuid().parse(p["id"]);
     const { error } = await ctx.sb.from("orange_tasks").delete().eq("id", id);
     if (error) throw new ApiError("delete_failed", 500);
     return { ok: true };
@@ -370,14 +370,14 @@ const handlers: Record<string, Handler> = {
       .trim()
       .transform((s) => s.replace(/^@/, "").toLowerCase())
       .pipe(z.string().regex(/^[a-z0-9_]{4,32}$/))
-      .parse(p.username);
+      .parse(p["username"]);
     const { error } = await ctx.sb.from("orange_admins").upsert({ username, role: "tasks", added_by: ctx.user.username ?? null });
     if (error) throw new ApiError("save_failed", 500);
     return { ok: true };
   },
   "admin.admins.remove": async (ctx, p) => {
     requireRole(ctx, ["owner"]);
-    const username = z.string().trim().min(1).max(40).parse(p.username);
+    const username = z.string().trim().min(1).max(40).parse(p["username"]);
     await ctx.sb.from("orange_admins").delete().eq("username", username.toLowerCase());
     return { ok: true };
   },

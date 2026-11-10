@@ -17,7 +17,7 @@ async function pool<T>(items: T[], size: number, fn: (t: T) => Promise<void>) {
   let i = 0;
   const workers = Array.from({ length: Math.min(size, items.length) }, async () => {
     while (i < items.length) {
-      const item = items[i++];
+      const item = items[i++] as T;
       await fn(item).catch((e) => console.error("[orange] job item failed", e));
     }
   });
@@ -94,7 +94,7 @@ async function generateNews(topic: string, fallbackIndex: number): Promise<strin
       console.error("[orange] AI news error", e);
     }
   }
-  return FALLBACK_NEWS[fallbackIndex % FALLBACK_NEWS.length];
+  return FALLBACK_NEWS[fallbackIndex % FALLBACK_NEWS.length] as string;
 }
 
 async function postNews(sb: Db, slot: (typeof SLOTS)[number], dayIndex: number, slotIndex: number) {
