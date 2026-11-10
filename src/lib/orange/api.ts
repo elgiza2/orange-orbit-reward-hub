@@ -23,7 +23,7 @@ const MESSAGES: Record<string, string> = {
   gift_unavailable: "This gift was already claimed or expired.",
   game_daily_limit: "You've hit today's game limit. Back tomorrow!",
   session_invalid: "This round has expired. Start a new one.",
-  too_fast: "That round ended too quickly.",
+  too_fast: "Play at least 45 seconds to collect.",
   below_minimum: `Minimum withdrawal is ${ORANGE.minWithdraw.toLocaleString("en-US")} ${ORANGE.coin.symbol}.`,
   insufficient_balance: "Not enough balance.",
   pending_exists: "You already have a withdrawal in review.",

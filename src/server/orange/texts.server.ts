@@ -55,7 +55,7 @@ const MINE_PUSHES: Push[] = [
 
 const PLAY_PUSHES: Push[] = [
   {
-    text: () => `🎮 <b>Orange Catch is open!</b>\n\n<b>Catch falling oranges for 25 seconds — every one pays ${coin}.</b>`,
+    text: () => `🎮 <b>2048, Hextris & Clumsy Bird are live!</b>\n\n<b>Play a round and collect ${coin} — double it with one video.</b>`,
     buttons: [[openApp("🎮 Play now", "/games")]],
   },
   {

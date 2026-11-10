@@ -34,10 +34,11 @@ export const refLink = (tgId: number | string) =>
   `https://t.me/${ORANGE.botUsername}?start=ref_${tgId}`;
 
 /** Mirrors orange_session_hours() / orange_base_rate() in the database. */
-export const MINING = { sessionHours: 6, baseRate: 60, boostMinutes: 60 } as const;
+export const MINING = { sessionHours: 6, baseRate: 10, boostMinutes: 60 } as const;
 
-/** Catch game: DOGS per orange caught and the most oranges that can count. */
-export const CATCH_GAME = { seconds: 25, perOrange: 2, maxScore: 90 } as const;
+/** Open-source arcade games: DOGS per minute played, capped per round. */
+export const ARCADE = { perMinute: 5, maxReward: 25, minSeconds: 45 } as const;
+export const ARCADE_GAMES = ["2048", "hextris", "clumsy"] as const;
 /** Lucky wheel prizes in DOGS, the server picks one by weight. */
 export const WHEEL_PRIZES = [10, 20, 30, 50, 80, 120, 200, 400] as const;
 export const WHEEL_WEIGHTS = [22, 22, 18, 14, 10, 7, 5, 2] as const;

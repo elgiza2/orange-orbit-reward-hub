@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CATCH_GAME, MINING, ORANGE, WHEEL_PRIZES, WHEEL_WEIGHTS, refLink } from "@/lib/orange/config";
+import { ARCADE, ARCADE_GAMES, MINING, ORANGE, WHEEL_PRIZES, WHEEL_WEIGHTS, refLink } from "@/lib/orange/config";
 import { adminRole, db, errCode, ownerChatIds, type Db, type Role } from "./db.server";
 import { esc, tg, verifyInitData, type TgWebUser } from "./telegram.server";
 import { settlePayments } from "./ton.server";
@@ -214,22 +214,26 @@ const handlers: Record<string, Handler> = {
   },
 
   "game.start": async ({ sb, uid }, p) => {
-    const game = z.enum(["catch", "wheel"]).parse(p["game"]);
+    const game = z.enum(["wheel", ...ARCADE_GAMES]).parse(p["game"]);
     const adId = z.number().int().parse(p["adId"]);
     const sessionId = await rpc<string>(sb, "orange_game_start", { _uid: uid, _game: game, _ad_id: adId });
     return { sessionId };
   },
   "game.finish": async ({ sb, uid }, p) => {
     const sessionId = z.string().uuid().parse(p["sessionId"]);
-    const score = z.number().int().min(0).max(10000).parse(p["score"]);
     const { data: s } = await sb.from("orange_game_sessions").select("game, started_at, finished").eq("id", sessionId).eq("user_id", uid).maybeSingle();
-    if (!s || s.finished || s.game !== "catch") throw new ApiError("session_invalid");
+    if (!s || s.finished || !(ARCADE_GAMES as readonly string[]).includes(s.game)) throw new ApiError("session_invalid");
     const elapsed = (Date.now() - new Date(s.started_at).getTime()) / 1000;
-    if (elapsed < CATCH_GAME.seconds - 3) throw new ApiError("too_fast");
-    const counted = Math.min(score, CATCH_GAME.maxScore);
-    const reward = counted * CATCH_GAME.perOrange;
-    await rpc(sb, "orange_game_finish", { _uid: uid, _sid: sessionId, _score: counted, _reward: reward });
-    return { reward, counted };
+    if (elapsed < ARCADE.minSeconds) throw new ApiError("too_fast");
+    const reward = Math.min(ARCADE.maxReward, Math.floor((elapsed / 60) * ARCADE.perMinute));
+    await rpc(sb, "orange_game_finish", { _uid: uid, _sid: sessionId, _score: Math.round(elapsed), _reward: reward });
+    return { reward };
+  },
+  "game.double": async ({ sb, uid }, p) => {
+    const sessionId = z.string().uuid().parse(p["sessionId"]);
+    const adId = z.number().int().parse(p["adId"]);
+    const extra = await rpc<number>(sb, "orange_game_double", { _uid: uid, _sid: sessionId, _ad_id: adId });
+    return { extra: num(extra) };
   },
   "game.spin": async ({ sb, uid }, p) => {
     const sessionId = z.string().uuid().parse(p["sessionId"]);

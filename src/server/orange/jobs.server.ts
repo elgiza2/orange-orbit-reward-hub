@@ -7,7 +7,7 @@ import { settlePayments } from "./ton.server";
 /** Daily slots (UTC): each sends one push to every user and one community post. */
 const SLOTS = [
   { id: "s1", hour: 7, push: "gift" as const, topic: "a practical tip for mining more DOGS in the Orange app (sessions, video boosts, servers)" },
-  { id: "s2", hour: 13, push: "mine" as const, topic: "a feature spotlight on Orange games (Orange Catch, Lucky Wheel) or tasks" },
+  { id: "s2", hour: 13, push: "mine" as const, topic: "a feature spotlight on Orange games (2048, Hextris, Clumsy Bird, Lucky Wheel) or tasks" },
   { id: "s3", hour: 19, push: "play" as const, topic: "community motivation: inviting friends, daily check-in streaks and gifts" },
 ];
 
