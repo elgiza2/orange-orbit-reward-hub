@@ -55,7 +55,15 @@ const DAYS: string[][] = [
 const START = Date.UTC(2026, 10, 11); // 11 Nov 2026
 
 /** Returns the scheduled post for a UTC day and slot, or null outside the 10-day plan. */
+const dayOf = (now: Date) => Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - START) / 86_400_000);
+
+/** During the 10-day plan the channel gets exactly one post per day (first slot). */
+export function inPostPlan(now: Date): boolean {
+  const d = dayOf(now);
+  return d >= 0 && d < DAYS.length;
+}
+
 export function scheduledPost(now: Date, slotIndex: number): string | null {
-  const d = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - START) / 86_400_000);
-  return DAYS[d]?.[slotIndex] ?? null;
+  if (slotIndex !== 0) return null;
+  return DAYS[dayOf(now)]?.[0] ?? null;
 }

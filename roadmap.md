@@ -20,3 +20,4 @@
 - [x] Declutter pages (less text/content)
 - [x] Daily bold no-emoji posts in channel + bot with button to https://t.me/sramaibot?startapp
 - [x] Referral link as startapp=ref_ID
+- [x] Post one channel post now; 1 post/day for 10 days
