@@ -34,7 +34,7 @@ async function onMessage(sb: Db, msg: NonNullable<Update["message"]>) {
     await register(sb, from, ref ? Number(ref) : null);
     const r = await tg("sendPhoto", {
       chat_id: from.id,
-      photo: `${ORANGE.backendUrl}/images/orange-welcome.jpg`,
+      photo: `${ORANGE.appUrl}/images/orange-welcome.jpg`,
       caption: welcomeText(name),
       parse_mode: "HTML",
       reply_markup: { inline_keyboard: welcomeKeyboard(from.id) },
