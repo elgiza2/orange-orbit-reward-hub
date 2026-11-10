@@ -10,33 +10,103 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
+import { Route as ApiPublicOrangeAppRouteImport } from './routes/api/public/orange/app'
+import { Route as ApiPublicOrangeBotRouteImport } from './routes/api/public/orange/bot'
+import { Route as ApiPublicOrangeRelayRouteImport } from './routes/api/public/orange/relay'
+import { Route as ApiPublicOrangeTickRouteImport } from './routes/api/public/orange/tick'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TonconnectManifestDotjsonRoute =
+  TonconnectManifestDotjsonRouteImport.update({
+    id: '/tonconnect-manifest.json',
+    path: '/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicOrangeAppRoute = ApiPublicOrangeAppRouteImport.update({
+  id: '/api/public/orange/app',
+  path: '/api/public/orange/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeBotRoute = ApiPublicOrangeBotRouteImport.update({
+  id: '/api/public/orange/bot',
+  path: '/api/public/orange/bot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeRelayRoute = ApiPublicOrangeRelayRouteImport.update({
+  id: '/api/public/orange/relay',
+  path: '/api/public/orange/relay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOrangeTickRoute = ApiPublicOrangeTickRouteImport.update({
+  id: '/api/public/orange/tick',
+  path: '/api/public/orange/tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/api/public/orange/app': typeof ApiPublicOrangeAppRoute
+  '/api/public/orange/bot': typeof ApiPublicOrangeBotRoute
+  '/api/public/orange/relay': typeof ApiPublicOrangeRelayRoute
+  '/api/public/orange/tick': typeof ApiPublicOrangeTickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/tonconnect-manifest.json'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/tonconnect-manifest.json'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
+  id:
+    | '__root__'
+    | '/'
+    | '/tonconnect-manifest.json'
+    | '/api/public/orange/app'
+    | '/api/public/orange/bot'
+    | '/api/public/orange/relay'
+    | '/api/public/orange/tick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
+  ApiPublicOrangeAppRoute: typeof ApiPublicOrangeAppRoute
+  ApiPublicOrangeBotRoute: typeof ApiPublicOrangeBotRoute
+  ApiPublicOrangeRelayRoute: typeof ApiPublicOrangeRelayRoute
+  ApiPublicOrangeTickRoute: typeof ApiPublicOrangeTickRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +118,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tonconnect-manifest.json': {
+      id: '/tonconnect-manifest.json'
+      path: '/tonconnect-manifest.json'
+      fullPath: '/tonconnect-manifest.json'
+      preLoaderRoute: typeof TonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/app': {
+      id: '/api/public/orange/app'
+      path: '/api/public/orange/app'
+      fullPath: '/api/public/orange/app'
+      preLoaderRoute: typeof ApiPublicOrangeAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/bot': {
+      id: '/api/public/orange/bot'
+      path: '/api/public/orange/bot'
+      fullPath: '/api/public/orange/bot'
+      preLoaderRoute: typeof ApiPublicOrangeBotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/relay': {
+      id: '/api/public/orange/relay'
+      path: '/api/public/orange/relay'
+      fullPath: '/api/public/orange/relay'
+      preLoaderRoute: typeof ApiPublicOrangeRelayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/orange/tick': {
+      id: '/api/public/orange/tick'
+      path: '/api/public/orange/tick'
+      fullPath: '/api/public/orange/tick'
+      preLoaderRoute: typeof ApiPublicOrangeTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
+  ApiPublicOrangeAppRoute: ApiPublicOrangeAppRoute,
+  ApiPublicOrangeBotRoute: ApiPublicOrangeBotRoute,
+  ApiPublicOrangeRelayRoute: ApiPublicOrangeRelayRoute,
+  ApiPublicOrangeTickRoute: ApiPublicOrangeTickRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
