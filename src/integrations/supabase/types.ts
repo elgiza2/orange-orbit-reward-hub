@@ -220,6 +220,7 @@ export type Database = {
       }
       orange_game_sessions: {
         Row: {
+          doubled: boolean
           finished: boolean
           game: string
           id: string
@@ -229,6 +230,7 @@ export type Database = {
           user_id: number
         }
         Insert: {
+          doubled?: boolean
           finished?: boolean
           game: string
           id?: string
@@ -238,6 +240,7 @@ export type Database = {
           user_id: number
         }
         Update: {
+          doubled?: boolean
           finished?: boolean
           game?: string
           id?: string
@@ -1011,6 +1014,10 @@ export type Database = {
         Returns: Json
       }
       orange_daily_checkin: { Args: { _uid: number }; Returns: Json }
+      orange_game_double: {
+        Args: { _ad_id: number; _sid: string; _uid: number }
+        Returns: number
+      }
       orange_game_finish: {
         Args: { _reward: number; _score: number; _sid: string; _uid: number }
         Returns: number

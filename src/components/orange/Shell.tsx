@@ -38,7 +38,7 @@ function TabBar() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),12px)]">
-      <div className="glass-sage flex w-full max-w-md items-center justify-between rounded-full border border-border p-1.5 shadow-card">
+      <div className="glass-frost backdrop-blur-[40px] backdrop-saturate-150 flex w-full max-w-md items-center justify-between rounded-full border border-border p-1.5 shadow-card">
         {TABS.map(({ to, label, icon: Icon }) => {
           const active = to === "/" ? path === "/" : path.startsWith(to);
           return (

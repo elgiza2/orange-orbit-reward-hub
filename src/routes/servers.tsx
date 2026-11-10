@@ -10,6 +10,14 @@ import { call, errorMessage } from "@/lib/orange/api";
 import { ORANGE } from "@/lib/orange/config";
 import { haptic, openExternal } from "@/lib/orange/telegram";
 import { cn } from "@/lib/utils";
+import seedImg from "@/assets/servers/seed.jpg";
+import sproutImg from "@/assets/servers/sprout.jpg";
+import groveImg from "@/assets/servers/grove.jpg";
+import orchardImg from "@/assets/servers/orchard.jpg";
+import valleyImg from "@/assets/servers/valley.jpg";
+import sunpeakImg from "@/assets/servers/sunpeak.jpg";
+
+const ART: Record<string, string> = { seed: seedImg, sprout: sproutImg, grove: groveImg, orchard: orchardImg, valley: valleyImg, sunpeak: sunpeakImg };
 
 export const Route = createFileRoute("/servers")({
   head: () => ({
@@ -29,12 +37,12 @@ type ServerRow = { id: string; name: string; tier: number; price_ton: number; ra
 type Intent = { paymentId: string; address: string; amountNano: string; memo: string; server: string };
 
 const DEMO_SERVERS: ServerRow[] = [
-  { id: "seed", name: "Seed Node", tier: 1, price_ton: 0.5, rate_per_hour: 50, duration_days: 30, color: "sage" },
-  { id: "sprout", name: "Sprout Rig", tier: 2, price_ton: 1, rate_per_hour: 100, duration_days: 30, color: "mint" },
-  { id: "grove", name: "Grove Cluster", tier: 3, price_ton: 3, rate_per_hour: 330, duration_days: 30, color: "sky" },
-  { id: "orchard", name: "Orchard Farm", tier: 4, price_ton: 5, rate_per_hour: 600, duration_days: 30, color: "sun" },
-  { id: "valley", name: "Valley Forge", tier: 5, price_ton: 10, rate_per_hour: 1300, duration_days: 30, color: "peach" },
-  { id: "sunpeak", name: "Sunpeak Core", tier: 6, price_ton: 25, rate_per_hour: 3500, duration_days: 30, color: "gold" },
+  { id: "seed", name: "Seed Node", tier: 1, price_ton: 0.5, rate_per_hour: 12, duration_days: 30, color: "sage" },
+  { id: "sprout", name: "Sprout Rig", tier: 2, price_ton: 1, rate_per_hour: 25, duration_days: 30, color: "mint" },
+  { id: "grove", name: "Grove Cluster", tier: 3, price_ton: 3, rate_per_hour: 80, duration_days: 30, color: "sky" },
+  { id: "orchard", name: "Orchard Farm", tier: 4, price_ton: 5, rate_per_hour: 140, duration_days: 30, color: "sun" },
+  { id: "valley", name: "Valley Forge", tier: 5, price_ton: 10, rate_per_hour: 300, duration_days: 30, color: "peach" },
+  { id: "sunpeak", name: "Sunpeak Core", tier: 6, price_ton: 25, rate_per_hour: 800, duration_days: 30, color: "gold" },
 ];
 
 const TILE: Record<string, string> = {
@@ -80,9 +88,13 @@ function ServersPage() {
           const count = owned.filter((o) => o.id === s.id).length;
           return (
             <Glass key={s.id} className="animate-rise flex items-center gap-3 p-3" >
-              <div className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border", TILE[s.color] ?? "glass-sage")} style={{ animationDelay: `${i * 0.05}s` }}>
-                <Cpu className="h-7 w-7 text-foreground" />
-              </div>
+              {ART[s.id] ? (
+                <img src={ART[s.id]} alt={s.name} width={400} height={400} loading="lazy" className="h-16 w-16 shrink-0 rounded-2xl border border-border object-cover" style={{ animationDelay: `${i * 0.05}s` }} />
+              ) : (
+                <div className={cn("flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border", TILE[s.color] ?? "glass-sage")}>
+                  <Cpu className="h-7 w-7 text-foreground" />
+                </div>
+              )}
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2 text-[16px] font-semibold">
                   {s.name}

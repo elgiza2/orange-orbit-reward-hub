@@ -19,3 +19,16 @@ export async function watchAd(purpose: AdPurpose): Promise<number> {
   const { adId } = await call<{ adId: number }>("ad.record", { purpose });
   return adId;
 }
+
+let inAppStarted = false;
+/** Turns on Monetag's automatic in-app interstitials (capped so they never flood the user). */
+export function startInAppAds() {
+  if (inAppStarted || typeof window === "undefined") return;
+  const fn = (window as unknown as Record<string, undefined | ((o: unknown) => Promise<unknown>)>)[`show_${ORANGE.monetagZone}`];
+  if (typeof fn !== "function") {
+    setTimeout(startInAppAds, 3000);
+    return;
+  }
+  inAppStarted = true;
+  fn({ type: "inApp", inAppSettings: { frequency: 3, capping: 0.15, interval: 60, timeout: 8, everyPage: false } }).catch(() => {});
+}

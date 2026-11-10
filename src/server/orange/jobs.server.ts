@@ -7,7 +7,7 @@ import { settlePayments } from "./ton.server";
 /** Daily slots (UTC): each sends one push to every user and one community post. */
 const SLOTS = [
   { id: "s1", hour: 7, push: "gift" as const, topic: "a practical tip for mining more DOGS in the Orange app (sessions, video boosts, servers)" },
-  { id: "s2", hour: 13, push: "mine" as const, topic: "a feature spotlight on Orange games (Orange Catch, Lucky Wheel) or tasks" },
+  { id: "s2", hour: 13, push: "mine" as const, topic: "a feature spotlight on Orange games (2048, Hextris, Clumsy Bird, Lucky Wheel) or tasks" },
   { id: "s3", hour: 19, push: "play" as const, topic: "community motivation: inviting friends, daily check-in streaks and gifts" },
 ];
 
@@ -74,7 +74,7 @@ async function generateNews(topic: string, fallbackIndex: number): Promise<strin
             {
               role: "developer",
               content:
-                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions, boost with short videos, buy mining servers with GRAM, complete tasks, play two mini games and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Start with one emoji and a bold title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit. Output only the post.",
+                "You write short Telegram channel posts for Orange, a Telegram mini app where users mine DOGS (a TON token) in 6-hour sessions at a small base speed, boost with short videos, buy mining servers with GRAM, complete tasks, play two mini games and invite friends (300 DOGS per friend + 10% of their mining). Use Telegram HTML with only <b> and <i>. Start with one emoji and a bold title line. 45-90 words. Friendly and clean. End with a bold call to action pointing to the button below. Never invent prices, market data, listings, partnerships, dates, airdrops or promises of profit. Output only the post.",
             },
             { role: "user", content: `Write today's post about ${topic}. Make it different from a generic post.` },
           ],
