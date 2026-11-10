@@ -88,6 +88,7 @@ export type InlineButton = {
   callback_data?: string;
   web_app?: { url: string };
   style?: "primary" | "success" | "danger";
+  icon_custom_emoji_id?: string;
 };
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
