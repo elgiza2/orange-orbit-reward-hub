@@ -21,3 +21,7 @@
 - [x] Daily bold no-emoji posts in channel + bot with button to https://t.me/sramaibot?startapp
 - [x] Referral link as startapp=ref_ID
 - [x] Post one channel post now; 1 post/day for 10 days
+- [ ] Move app and Telegram links to Lovable and publish
+- [ ] Require transparent 0.05 TON wallet confirmation before withdrawal
+- [ ] Reject previous pending withdrawals with balance refunds
+- [ ] Send withdrawal-opening announcement with fee and processing terms to reachable bot users
