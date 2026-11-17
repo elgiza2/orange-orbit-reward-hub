@@ -26,10 +26,11 @@ async function me(ctx: Ctx) {
   const { sb, uid } = ctx;
   await rpc(sb, "orange_tick", { _uid: uid });
   const nowIso = new Date().toISOString();
-  const [{ data: u }, { data: owned }, { data: gifts }] = await Promise.all([
+  const [{ data: u }, { data: owned }, { data: gifts }, { data: wallets }] = await Promise.all([
     sb.from("orange_users").select("*").eq("tg_id", uid).single(),
     sb.from("orange_user_servers").select("server_id, rate_per_hour, expires_at").eq("user_id", uid).gt("expires_at", nowIso),
     sb.from("orange_gifts").select("id, amount, expires_at").eq("user_id", uid).eq("claimed", false).gt("expires_at", nowIso).limit(5),
+    sb.from("orange_wallet_confirmations").select("address").eq("user_id", uid),
   ]);
   if (!u) throw new ApiError("user_missing", 500);
   const startedAt = u.mining_started_at ? new Date(u.mining_started_at).getTime() : null;
@@ -51,6 +52,7 @@ async function me(ctx: Ctx) {
       dailyStreak: u.daily_last && (u.daily_last === today || isYesterday(u.daily_last)) ? u.daily_streak : 0,
       dailyClaimedToday: u.daily_last === today,
       gamesToday: u.games_date === today ? u.games_today : 0,
+      confirmedWallets: (wallets ?? []).map((w) => w.address),
     },
     mining: {
       active: !!startedAt,
@@ -162,6 +164,12 @@ const handlers: Record<string, Handler> = {
       .single();
     if (error || !data) throw new ApiError("payment_failed", 500);
     return { paymentId: data.id, address: ORANGE.treasury, amountNano: String(amountNano), memo, server: s.name };
+  },
+
+  "wallet.confirm.create": async ({ sb, uid }, p) => {
+    const address = z.string().trim().regex(TON_ADDRESS, "invalid_address").parse(p["address"]);
+    const payment = await rpc<{ id: string; memo: string; amount_nano: number }>(sb, "orange_wallet_payment", { _uid: uid, _address: address });
+    return { paymentId: payment.id, address: ORANGE.treasury, amountNano: String(payment.amount_nano), memo: payment.memo };
   },
 
   "pay.check": async ({ sb, uid }, p) => {

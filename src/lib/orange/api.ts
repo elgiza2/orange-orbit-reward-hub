@@ -28,6 +28,8 @@ const MESSAGES: Record<string, string> = {
   insufficient_balance: "Not enough balance.",
   pending_exists: "You already have a withdrawal in review.",
   invalid_address: "That TON wallet address doesn't look right.",
+  wallet_confirmation_required: "Confirm this wallet with a one-time 0.05 TON service fee before withdrawing. Network fees are separate; requests still require review.",
+  wallet_already_confirmed: "This wallet is already confirmed.",
   invalid_input: "Please check the details and try again.",
   forbidden: "You don't have access to this.",
   ad_unavailable: "No video available right now — try again in a moment.",

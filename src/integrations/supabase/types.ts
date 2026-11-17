@@ -3936,6 +3936,42 @@ export type Database = {
         }
         Relationships: []
       }
+      orange_wallet_confirmations: {
+        Row: {
+          address: string
+          confirmed_at: string
+          payment_id: string
+          user_id: number
+        }
+        Insert: {
+          address: string
+          confirmed_at?: string
+          payment_id: string
+          user_id: number
+        }
+        Update: {
+          address?: string
+          confirmed_at?: string
+          payment_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_wallet_confirmations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "orange_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orange_wallet_confirmations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       orange_withdrawals: {
         Row: {
           address: string
@@ -5402,6 +5438,28 @@ export type Database = {
       orange_use_ad: {
         Args: { _ad_id: number; _purpose: string; _uid: number }
         Returns: boolean
+      }
+      orange_wallet_fee_nano: { Args: never; Returns: number }
+      orange_wallet_payment: {
+        Args: { _address: string; _uid: number }
+        Returns: {
+          amount_nano: number
+          confirmed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          memo: string
+          ref_id: string | null
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orange_payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       orange_withdraw: {
         Args: { _address: string; _amount: number; _uid: number }

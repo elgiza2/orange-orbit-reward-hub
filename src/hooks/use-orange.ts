@@ -22,6 +22,7 @@ export type Me = {
     dailyStreak: number;
     dailyClaimedToday: boolean;
     gamesToday: number;
+    confirmedWallets: string[];
   };
   mining: {
     active: boolean;
@@ -59,6 +60,7 @@ function demoMe(): Me {
       dailyStreak: 2,
       dailyClaimedToday: false,
       gamesToday: 1,
+      confirmedWallets: [],
     },
     mining: {
       active: true,

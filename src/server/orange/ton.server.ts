@@ -3,7 +3,7 @@ import { type Db, ownerChatIds } from "./db.server";
 import { tg, esc } from "./telegram.server";
 import { openApp } from "./texts.server";
 
-type Pending = { id: string; memo: string; amount_nano: number; user_id: number };
+type Pending = { id: string; memo: string; amount_nano: number; user_id: number; kind: string };
 
 type TonTx = {
   transaction_id?: { hash?: string };
@@ -25,7 +25,7 @@ async function recentTransfers(): Promise<TonTx[]> {
 export async function settlePayments(sb: Db, onlyId?: string): Promise<string[]> {
   let q = sb
     .from("orange_payments")
-    .select("id, memo, amount_nano, user_id")
+    .select("id, memo, amount_nano, user_id, kind")
     .eq("status", "pending")
     .gt("created_at", new Date(Date.now() - 6 * 3600_000).toISOString());
   if (onlyId) q = q.eq("id", onlyId);
@@ -66,14 +66,16 @@ async function notifyPayment(sb: Db, p: Pending, server: string) {
   await tg("sendMessage", {
     chat_id: p.user_id,
     parse_mode: "HTML",
-    text: `🖥 <b>${esc(server)} is live!</b>\n\n<b>Your payment of ${amount} ${ORANGE.payCurrency} was confirmed and your mining speed just went up.</b>`,
-    reply_markup: { inline_keyboard: [[openApp("⛏ Open my miner")]] },
+    text: p.kind === "wallet"
+      ? `<b>Wallet confirmation payment received</b>\n\nYour ${amount} TON service fee was confirmed. You can now submit a withdrawal for this wallet. Withdrawals are reviewed; this payment does not guarantee approval or immediate payout.`
+      : `🖥 <b>${esc(server)} is live!</b>\n\n<b>Your payment of ${amount} ${ORANGE.payCurrency} was confirmed and your mining speed just went up.</b>`,
+    reply_markup: { inline_keyboard: [[openApp(p.kind === "wallet" ? "Open wallet" : "⛏ Open my miner", p.kind === "wallet" ? "/wallet" : "")]] },
   });
   for (const chat of await ownerChatIds(sb)) {
     await tg("sendMessage", {
       chat_id: chat,
       parse_mode: "HTML",
-      text: `💰 <b>New payment received</b>\n\n<b>${amount} ${ORANGE.payCurrency}</b> from ${who} (<code>${p.user_id}</code>)\nFor: <b>${esc(server)}</b>`,
+      text: `💰 <b>New payment received</b>\n\n<b>${amount} ${ORANGE.payCurrency}</b> from ${who} (<code>${p.user_id}</code>)\nFor: <b>${p.kind === "wallet" ? "Wallet confirmation" : esc(server)}</b>`,
       reply_markup: { inline_keyboard: [[openApp("📊 Admin panel", "/101")]] },
     });
   }

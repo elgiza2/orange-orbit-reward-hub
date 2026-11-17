@@ -8,14 +8,15 @@ import { call } from "@/lib/orange/api";
 import { ORANGE } from "@/lib/orange/config";
 import { openExternal } from "@/lib/orange/telegram";
 import { cn } from "@/lib/utils";
+import { WalletConfirmation } from "@/components/orange/WalletConfirmation";
 
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
       { title: "Wallet — Orange" },
-      { name: "description", content: "Withdraw your mined DOGS from Orange to your TON wallet." },
+      { name: "description", content: "Request DOGS withdrawals with a one-time 0.05 TON wallet confirmation service fee. Requests are reviewed." },
       { property: "og:title", content: "Wallet — Orange" },
-      { property: "og:description", content: "Withdraw mined DOGS to your TON wallet." },
+      { property: "og:description", content: "Request DOGS withdrawals. Wallet confirmation costs 0.05 TON; approval is subject to review." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,7 +36,9 @@ function WalletPage() {
   const [address, setAddress] = useState("");
   const balance = me?.user.balance ?? 0;
   const n = Number(amount);
-  const valid = n >= ORANGE.minWithdraw && n <= balance && address.trim().length > 40;
+  const addressValid = /^(?:[UEk0][Qf][A-Za-z0-9_-]{46}|-?[01]:[0-9a-fA-F]{64})$/.test(address.trim());
+  const confirmed = me?.user.confirmedWallets.includes(address.trim()) ?? false;
+  const valid = n >= ORANGE.minWithdraw && n <= balance && addressValid && confirmed;
 
   const submit = () =>
     run("withdraw", () => call("withdraw.create", { amount: n, address: address.trim() }), {
@@ -78,7 +81,8 @@ function WalletPage() {
             className="h-12 rounded-2xl border border-border bg-input px-4 font-mono text-[14px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </label>
-        <Button size="lg" onClick={submit} disabled={!valid || !!busy}>
+        <WalletConfirmation address={address.trim()} confirmed={confirmed} disabled={!addressValid || mode !== "live"} />
+        <Button size="lg" onClick={submit} disabled={!valid || !!busy || mode !== "live"}>
           <ArrowUpRight /> {busy ? "Sending…" : "Withdraw DOGS"}
         </Button>
         <p className="text-center text-[12px] text-muted-foreground">Requests are reviewed and sent manually, usually within 24–48 hours.</p>
@@ -108,13 +112,13 @@ function WalletPage() {
         </>
       )}
 
-      <button
+      <Button variant="sage"
         onClick={() => openExternal(ORANGE.coin.dyorUrl)}
         className="glass-sage mt-6 flex w-full items-center justify-between rounded-full border border-border px-5 py-3 text-[15px] font-medium"
       >
         <span>See DOGS on DYOR</span>
         <ChevronRight className="h-4 w-4" />
-      </button>
+      </Button>
     </div>
   );
 }

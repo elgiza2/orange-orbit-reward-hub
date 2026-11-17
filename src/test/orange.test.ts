@@ -52,4 +52,13 @@ describe("Orange rules", () => {
   it("builds the same payment comment wallets expect", () => {
     expect(commentPayload("orange-abc123")).toBe("te6cckEBAQEAEwAAIgAAAABvcmFuZ2UtYWJjMTIzmuidaw==");
   });
+
+  it("charges exactly 0.05 native TON for wallet confirmation", () => {
+    expect(ORANGE.walletConfirmationTon).toBe(0.05);
+    expect(Math.round(ORANGE.walletConfirmationTon * 1e9)).toBe(50_000_000);
+  });
+
+  it("opens the application on Lovable rather than Vercel", () => {
+    expect(ORANGE.appUrl).toBe("https://orange-orbit-reward-hub.lovable.app");
+  });
 });

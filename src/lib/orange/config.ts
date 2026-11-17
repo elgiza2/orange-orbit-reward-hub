@@ -2,7 +2,7 @@
 export const ORANGE = {
   appName: "Orange",
   botUsername: "sramaibot",
-  appUrl: "https://orange-dogs-miner.vercel.app",
+  appUrl: "https://orange-orbit-reward-hub.lovable.app",
   backendUrl: "https://project--3bdc468e-2d4b-45d1-8084-c70126a93fb6.lovable.app",
   communityId: "-1002616088306",
   communityUrl: "https://t.me/oraien",
@@ -15,6 +15,7 @@ export const ORANGE = {
     dyorUrl: "https://dyor.io/token/EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS",
   },
   minWithdraw: 10000,
+  walletConfirmationTon: 0.05,
   monetagZone: "11951290",
   owners: ["eigiza", "torker"],
   scene: {
